@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import ts from 'typescript';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync('app/family-app.tsx','utf8').split('const dayNames=')[1].split('export default function')[0];
+const {occurrences}=new Function(ts.transpile('const dayNames='+source,{target:ts.ScriptTarget.ES2022})+';return {occurrences}')();
+const c={id:'english',child:'example',name:'English',start:'2026-12-01',end:'2026-12-31',days:[3],time:'16:30',endTime:'17:30'};
+const data={classes:[c],records:{'english@2026-12-02':{status:'휴강',rescheduledTo:'2026-12-04'},'english@2026-12-04':{classId:'english',date:'2026-12-04',time:c.time,endTime:c.endTime,extra:true,status:'예정'}}};
+const events=occurrences(data,'2026-12');
+assert(!events.some(e=>e.date==='2026-12-02'));
+assert.equal(events.filter(e=>e.date==='2026-12-04').length,1);
+assert.equal(events.find(e=>e.date==='2026-12-04').time,c.time);
+assert(events.some(e=>e.date==='2026-12-09'));
+assert.deepEqual(c.days,[3]);
+console.log('PASS: moved date replaces only original occurrence, time and regular weekday preserved');

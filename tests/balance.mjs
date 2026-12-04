@@ -1,0 +1,14 @@
+import fs from 'node:fs';import ts from 'typescript';import assert from 'node:assert/strict';
+const source=fs.readFileSync('app/family-app.tsx','utf8').split('const dayNames=')[1].split('export default function')[0];
+const js=ts.transpile('const dayNames='+source,{target:ts.ScriptTarget.ES2022});
+const {balance,occurrences}=new Function(js+';return {balance,occurrences}')();
+const c={id:'c',start:'2026-11-01',time:'16:00',days:[1],mode:'회차'};
+const d={classes:[c],payments:[{classId:'c',count:4}],records:{'c@2026-11-02':{status:'출석'},'c@2026-11-09':{status:'결석·이월'},'c@2026-11-16':{status:'휴강'},'c@2026-11-23':{status:'결석·차감'}}};
+assert.equal(balance(d,c).left,2);
+assert.equal(occurrences(d,'2026-11').length,5);
+assert.equal(balance(d,c).left,2,'month rollover leaves credits unchanged');
+d.records['c@extra-1']={classId:'c',extra:true,date:'2026-12-01',time:'16:00',status:'출석'};
+assert.equal(balance(d,c).left,1,'makeup consumes once');
+assert.equal(occurrences(d,'2026-12').filter(e=>e.extra).length,1);
+d.records['c@extra-1'].status='예정';assert.equal(balance(d,c).left,2,'undo restores credit');
+console.log('PASS: carryover, attendance, charged absence, closure, monthly schedule, makeup, undo');

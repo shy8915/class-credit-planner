@@ -1,0 +1,150 @@
+/* The two calendar colors match the blue and apricot bears in the app icon. */
+:root {
+  --primary: #2865a8;
+  --primary-active: #1b4f89;
+  --ink: #263959;
+  --body: #344760;
+  --muted: #53657b;
+  --line: #e2e6ed;
+  --canvas: #fffaf1;
+  --soft: #f0f6ff;
+  --card: #fffefb;
+  --navy: #263c5e;
+  --navy-raised: #365478;
+  --bear-blue: #dcecff;
+  --bear-apricot: #ffead7;
+  --card-shadow: 0 5px 18px #2a45600c;
+}
+
+body { background: var(--canvas); }
+.heading-copy { display: flex; align-items: center; gap: 10px; }
+.mobile-mascot { display: none; }
+.sidebar { background: #fffdf8; border-color: #ebe5d9; }
+.brand > span { overflow: hidden; border-radius: 14px; border-color: #eee5d6; }
+.brand > span img { width: 100%; height: 100%; object-fit: cover; }
+nav { align-items: center; gap: 8px; }
+nav button { padding: 10px 12px; min-height: 40px; border: 0; border-radius: 14px; font-weight: 600; }
+nav .active, nav .active:hover { background: var(--bear-blue); color: #214c7d; }
+header { background: #f0f6ff; }
+.dot { background: #578c75; }
+
+.primary, .secondary, .filters button, .status, .badge, .credit-badge,
+.view-toggle, .view-toggle button, .calendar-navigation > button, .month button,
+.days button, .suggest button, .payment-entry-actions button {
+  border-radius: 12px;
+}
+.primary { box-shadow: 0 2px 4px #28558c20; }
+.secondary, .coverage-box .secondary, .filters button { border-color: #d5dfeb; }
+.filters button { background: #fffefb; font-weight: 600; }
+.filters .selected { background: #dcecff; border-color: #abc9eb; color: #224b7a; }
+.mint { background: var(--bear-blue); color: #234f83; }
+.peach { background: var(--bear-apricot); color: #7c451d; }
+.badge, .credit-badge { font-weight: 700; }
+
+.panel, .coverage-box, .payment-total, .hero, .hero-summary, .dialog {
+  border-radius: 22px;
+  box-shadow: var(--card-shadow);
+}
+.panel, .coverage-box { background: var(--card); }
+.coverage-box { border-top: 1px solid var(--line); }
+.class-card .coverage-box { border-radius: 0; box-shadow: none; }
+.tip, .fee-summary, .fee-editor, .coverage-warning, .unknown-payment,
+.dialog input, .dialog select, .toast, .alert, .session-chips button {
+  border-radius: 14px;
+}
+.fee-summary { background: #f2f7ff; }
+.payment-total { background: linear-gradient(110deg, #e3efff, #f6faff); }
+.payment-entry.cancelled { border-radius: 12px; padding-inline: 8px; }
+.dialog { background: #fffdf8; border-top-color: #6c9fd9; }
+.toast { box-shadow: var(--card-shadow); }
+
+.hero {
+  background: linear-gradient(125deg, #e6f0ff 28%, #fff0de 100%);
+  border: 1px solid #e2e6ed;
+  color: var(--ink);
+}
+.hero-mascot { display: block; border-radius: 20px; border: 1px solid #ebe2d5; }
+.hero p, .hero-summary-label, .hero-metrics span, .hero-summary-bottom { color: var(--muted); }
+.hero button { background: var(--primary); border-color: var(--primary); border-radius: 12px; }
+.hero button:hover { background: var(--primary-active); }
+.hero-summary { background: #fffdf8; border: 1px solid #e7dfd4; }
+.hero-summary-label svg { color: var(--primary); }
+.hero-metrics > div + div, .hero-summary-bottom { border-color: var(--line); }
+.stats { background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.stats article + article { border-color: var(--line); }
+footer { background: transparent; }
+
+.fit-week, .fit-month {
+  border-radius: 17px;
+  background: #fffefb;
+  box-shadow: 0 2px 8px #2a45600a;
+}
+.fit-week-head, .fit-month-head { background: #e8f1fc; color: #364f6d; }
+.fit-month-head span { font-weight: 700; }
+.fit-month-head span:first-child { color: #9b4939; }
+.fit-month-head span:last-child { color: #315b91; }
+.fit-month-blank, .fit-day-label { background: #f6f7fd; }
+.fit-month-cell:nth-child(7n) { border-right: 0; }
+.fit-month-cell.is-today { background: #eef5ff; }
+.fit-month-date { border-radius: 5px; }
+.fit-calendar .view-toggle { background: #e7eff9; border-color: #d8e4f3; }
+.fit-calendar .view-toggle .selected { background: var(--primary); color: white; }
+.fit-calendar .calendar-navigation > button { background: #fffefb; border-color: #d5dfeb; }
+.fit-lesson, .fit-month-lessons .fit-lesson { border-radius: 8px; }
+.fit-lesson.tae.funded { background: var(--bear-blue); color: #214d81; }
+.fit-lesson.si.funded { background: var(--bear-apricot); color: #75431f; }
+.fit-lesson.unfunded { color: #4c5b6e; background: #fff; border-color: #c4cfdb; }
+.fit-lesson.unfunded strong { font-weight: 600; }
+.fit-lesson.rolled, .fit-lesson.rolled strong, .fit-lesson.rolled .fit-lesson-time { color: #535d6c; }
+.fit-lesson.rolled { background: #e9ebef; }
+
+@media (max-width: 700px) {
+  .mobile-mascot { display: block; flex: none; border-radius: 11px; }
+  .heading-copy h1, .calendar-layout .heading-copy h1 { margin-bottom: 0; }
+  .heading-copy .sub { margin-top: 4px; }
+  .sidebar, .calendar-layout .sidebar { background: #fffdf8; border-color: #e8e2d7; }
+  nav, .calendar-layout nav { align-items: stretch; padding: 4px 5px; gap: 4px; }
+  nav button, .calendar-layout nav button { border: 0; border-radius: 13px; }
+  .fit-week, .fit-month { border-radius: 12px; }
+  .fit-month-lessons .fit-lesson { border-radius: 5px; }
+  .fit-calendar .calendar-navigation > button, .fit-calendar .view-toggle button { border-radius: 8px; }
+  .dialog { border-radius: 18px; }
+  .hero-mascot { width: 60px; height: 60px; }
+}
+
+@media (max-width: 700px) and (max-height: 720px) {
+  .calendar-layout .mobile-mascot { width: 30px; height: 30px; }
+}
+
+/* Trial classes use a label as well as a distinct color in both calendar views. */
+.fit-lesson.trial,
+.fit-lesson.trial.unfunded,
+.fit-lesson.trial.funded {
+  background: #eee4ff;
+  color: #583187;
+  border: 1px solid #c4a9e6;
+  border-left: 3px solid #9972c4;
+}
+.fit-lesson.trial.rolled { background: #e9ebef; color: #535d6c; border-color: #a7adb5; }
+.fit-lesson.trial .fit-lesson-time i { font-weight: 700; }
+.trial-event { background: #f6f0ff; border-radius: 12px; padding-inline: 8px; }
+.trial-label { display: inline-block; background: #eee4ff; color: #583187; padding: 4px 8px; border-radius: 8px; font-weight: 700; }
+.trial-date-shortcuts { display: flex; gap: 8px; margin: 8px 0 20px; }
+.trial-date-shortcuts button { border: 1px solid #c4a9e6; border-radius: 10px; padding: 8px 14px; color: #583187; }
+@media(max-width:700px) {
+  .fit-month-lessons .fit-lesson.trial { border-left-width: 2px; }
+  .fit-lesson.compact.trial .fit-lesson-time i { font-size: 7px; margin-left: 1px; }
+}
+
+/* Only the lesson tiles capture touch gestures; the rest of the page scrolls normally. */
+.fit-lesson { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.fit-lesson[data-dragging] { opacity: .35; transform: scale(.96); }
+[data-drop-active] { outline: 3px solid #5c8ee0; outline-offset: -3px; background: #e7f0ff !important; }
+.lesson-drag-ghost { position: fixed; transform: translate(-50%,calc(-100% - 18px)) rotate(-3deg); z-index: 1000; pointer-events: none; width: max-content; max-width: 230px; padding: 12px 16px; background: #fff; border: 2px solid #7aa5e8; border-radius: 14px; box-shadow: 0 12px 35px #315d8f44; color: #244d80; }
+.lesson-drag-ghost b,.lesson-drag-ghost span { display: block; font-size: 14px; white-space: normal; overflow-wrap: anywhere; }
+.lesson-drag-ghost span { margin-top: 5px; }
+.lesson-drag-hint { position: fixed; inset: auto 12px 85px; z-index: 1001; margin: auto; width: fit-content; max-width: calc(100vw - 24px); padding: 10px 14px; background: #244d80; color: white; border-radius: 14px; text-align: center; font-size: 13px; pointer-events: none; }
+.move-undo { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 24px); padding: 12px 18px; background: #244d80; color: #fff; border-radius: 14px; box-shadow: 0 5px 20px #244d8033; font-size: 14px; }
+.move-undo button { color: white; font-weight: 700; text-decoration: underline; white-space: nowrap; min-height: 32px; }
+.lesson-date-move { padding: 14px; margin: 16px 0; border-radius: 12px; background: #eef4ff; }
+.lesson-date-move button { margin-top: 10px; }

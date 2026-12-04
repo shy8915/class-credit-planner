@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "아이하루",
+  "short_name": "아이하루",
+  "description": "하준이와 도윤이의 일정 · 출결 · 결제장부",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#153a66",
+  "icons": [
+    {
+      "src": "/kids-bears-v2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/kids-bears-v2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

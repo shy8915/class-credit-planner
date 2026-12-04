@@ -1,0 +1,13 @@
+import fs from 'node:fs';import ts from 'typescript';import assert from 'node:assert/strict';
+const js=ts.transpile(fs.readFileSync('app/auto-attendance.ts','utf8').replaceAll('export ',''),{target:ts.ScriptTarget.ES2022});
+const {applyDefaultAttendance,lessonHasEnded}=new Function(js+';return {applyDefaultAttendance,lessonHasEnded}')();
+const c={id:'c',start:'2026-11-02',days:[1,3],time:'17:30',endTime:'18:30'};
+let d={classes:[c],records:{'c@2026-11-02':{status:'결석·이월'}},history:[]};
+d=applyDefaultAttendance(d,new Date('2026-11-04T18:29:00+09:00'));
+assert.equal(d.records['c@2026-11-02'].status,'출석');assert(!d.records['c@2026-11-04']);
+d=applyDefaultAttendance(d,new Date('2026-11-04T18:30:00+09:00'));assert.equal(d.records['c@2026-11-04'].status,'출석');assert(!d.records['c@2026-11-09']);
+d.records['c@2026-11-02']={status:'결석·이월',manualRecorded:true};
+const again=applyDefaultAttendance(d,new Date('2026-11-04T18:31:00+09:00'));assert.equal(again,d);assert.equal(again.records['c@2026-11-02'].status,'결석·이월');
+assert(lessonHasEnded('2026-11-04','23:30',undefined,new Date('2026-11-05T00:31:00+09:00')));
+assert(!lessonHasEnded('2026-11-04','23:30',undefined,new Date('2026-11-05T00:29:00+09:00')));
+console.log('PASS: past batch attendance, future excluded, Korea end-time boundary, manual absence preserved, idempotent');

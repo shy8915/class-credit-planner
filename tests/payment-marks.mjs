@@ -1,0 +1,10 @@
+import fs from 'node:fs';import ts from 'typescript';import assert from 'node:assert/strict';
+const js=ts.transpile(fs.readFileSync('app/payment-marks.ts','utf8').replaceAll('export ',''),{target:ts.ScriptTarget.ES2022});
+const {paymentMarks}=new Function(js+';return {paymentMarks}')();
+const c={id:'ping',child:'도윤',name:'영어 회화',start:'2026-11-04',days:[3],time:'17:30',endTime:'18:30',mode:'회차'};
+let d={classes:[c],payments:[{classId:'ping',coverageStart:'2026-11-04',date:'',count:12,amount:482000}],records:{},history:[]};
+let marks=paymentMarks(d,c);assert.equal(marks.size,12);assert(marks.has('ping@2027-01-20'));assert(!marks.has('ping@2027-01-27'));
+d.records['ping@2026-11-04']={status:'출석'};marks=paymentMarks(d,c);assert(marks.has('ping@2026-11-04'));assert.equal(marks.size,12);
+d.records['ping@2026-11-11']={status:'결석·이월'};marks=paymentMarks(d,c);assert(!marks.has('ping@2026-11-11'));assert(marks.has('ping@2027-01-27'));assert(!marks.has('ping@2027-02-03'));
+d.payments=[];assert.equal(paymentMarks(d,c).size,0,'attendance alone does not imply payment');
+console.log('PASS: payment coverage and carryover');

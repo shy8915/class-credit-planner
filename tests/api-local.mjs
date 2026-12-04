@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+const base='http://127.0.0.1:5173';
+const html=await fetch(base);assert.equal(html.status,200);
+let r=await fetch(base+'/api/state',{headers:{'Cookie':'__sites_local_auth=1'}});let j=await r.json();assert.equal(r.status,200,JSON.stringify(j));
+const original=structuredClone(j.data);const v=j.version;
+let data={classes:[{id:'test-class',name:'테스트',child:'하준',mode:'회차',days:[1],time:'16:00',start:'2026-11-01',end:'',note:''}],payments:[{id:'test-pay',classId:'test-class',date:'2026-11-01',month:'2026-11',amount:120000,count:4,method:'카드',note:''}],records:{},history:[]};
+const put=async(d,version)=>fetch(base+'/api/state',{method:'PUT',headers:{'Content-Type':'application/json','Cookie':'__sites_local_auth=1'},body:JSON.stringify({data:d,version,label:'로컬 검증'})});
+r=await put(data,v);assert.equal(r.status,200);j=await r.json();
+r=await put(data,v);assert.equal(r.status,409,'stale writes rejected');
+r=await put({...data,payments:[{...data.payments[0],amount:-1}]},j.version);assert.equal(r.status,400,'negative payment rejected');
+r=await put(original,j.version);assert.equal(r.status,200,'test data restored');
+console.log('PASS: page, persistence, concurrent edit conflict, amount validation, cleanup');

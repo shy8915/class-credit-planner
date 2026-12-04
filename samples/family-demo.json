@@ -1,0 +1,17 @@
+{
+  "classes": [
+    {"id":"demo-art","name":"창작 미술","child":"하준","mode":"회차","kind":"regular","days":[3],"time":"16:00","endTime":"16:50","start":"2026-12-02","end":"","note":""},
+    {"id":"demo-music","name":"음악 놀이","child":"도윤","mode":"월정액","kind":"regular","days":[5],"time":"17:00","endTime":"17:45","start":"2026-12-04","end":"","note":""},
+    {"id":"demo-trial","name":"과학 체험","child":"도윤","mode":"일정만","kind":"trial","days":[6],"time":"","start":"2026-12-12","end":"2026-12-12","note":""}
+  ],
+  "payments": [
+    {"id":"demo-pass","classId":"demo-art","date":"2026-12-02","coverageStart":"2026-12-02","month":"2026-12","amount":120000,"count":4,"method":"카드","note":""},
+    {"id":"demo-month","classId":"demo-music","date":"2026-12-04","month":"2026-12","amount":80000,"count":0,"method":"카드","note":""}
+  ],
+  "records": {
+    "demo-art@2026-12-02":{"status":"출석","note":"","manualRecorded":true},
+    "demo-art@2026-12-09":{"status":"결석·이월","note":"","manualRecorded":true},
+    "demo-art@2026-12-23":{"status":"휴강","note":"","manualRecorded":true}
+  },
+  "history": []
+}
