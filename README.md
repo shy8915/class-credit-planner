@@ -40,7 +40,6 @@ npm start
 | `public/` | 기간·수업 선택, 일정표 및 잔여 횟수 표시 |
 | `server.mjs` | 앱과 샘플을 로컬 브라우저에 제공 |
 | `test/schedule.test.mjs` | 연도 경계, 조회 범위, 차감·종료 및 입력 검사 검증 |
-| `docs/presentation.pptx` | 기획 의도, 구조, LLM 활용, 디버깅 및 시연 화면 |
 
 ```sh
 npm test
