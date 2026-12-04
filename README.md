@@ -6,6 +6,13 @@
 
 ![가상 일정이 채워진 아이하루 월간 달력](docs/demo-calendar.png)
 
+## 발표자료와 실행 화면
+
+[최종 발표자료 PPTX](docs/presentation.pptx)는 기획 의도, 시스템 구조, Codex 활용과 디버깅 과정, 가상 데이터로 실행한 달력·결제장부 화면을 담은 9장 자료입니다.
+
+[월간 달력](docs/demo-calendar.png) · [모바일 주간 달력](docs/demo-week.png) · [결제장부](docs/demo-ledger.png)
+
+
 ## 주요 기능
 
 - 아이별 필터와 월간·주간 보기로 반복 수업과 일회성 체험 수업을 확인합니다.
