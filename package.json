@@ -14,6 +14,7 @@
     "db:generate": "drizzle-kit generate",
     "db:local": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 migrations apply DB --local --config wrangler.local.json --persist-to .wrangler/state",
     "demo:load": "node scripts/load-demo.mjs",
+    "demo:build": "vite build --config browser-demo/vite.config.mjs --outDir ../dist/browser-demo",
     "test": "node --test tests/auto-attendance.mjs tests/balance.mjs tests/calendar.mjs tests/lesson-drag.mjs tests/manual-payment.mjs tests/move-lesson.mjs tests/payment-marks.mjs tests/rescheduled.mjs tests/trial.mjs"
   },
   "dependencies": {
